@@ -3,4 +3,4 @@ requests>=2.33.0
 # keyless (keypair) and OIDC auth
 cryptography>=50.0.0
 # keypair auth only: OS keychain access
-keyring>=25
+keyring>=25.7.0
