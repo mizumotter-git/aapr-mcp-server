@@ -1,6 +1,6 @@
 # Floors are the first releases without known advisories (GitHub Advisory DB, 2026-12)
 requests>=2.33.0
 # keyless (keypair) and OIDC auth
-cryptography>=50.0.0
+cryptography>=51.0.1
 # keypair auth only: OS keychain access
 keyring>=25
