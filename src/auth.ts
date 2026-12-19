@@ -16,7 +16,6 @@ import {
   generateKeyPair,
   importJWK,
   type JWK,
-  type KeyLike,
 } from "jose";
 import { createHash, randomUUID } from "node:crypto";
 
@@ -88,8 +87,8 @@ export class KeylessAuth implements AuthProvider {
 
   private constructor(
     private readonly stored: StoredCredential,
-    private readonly signingKey: KeyLike | Uint8Array,
-    private readonly dpopKey: KeyLike,
+    private readonly signingKey: CryptoKey | Uint8Array,
+    private readonly dpopKey: CryptoKey,
     private readonly dpopJwk: JWK
   ) {}
 

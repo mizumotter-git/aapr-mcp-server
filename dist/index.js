@@ -9,7 +9,8 @@ import { ApiKeyAuth, KeylessAuth, enroll } from "./auth.js";
 // Load .env from the server's own directory only. MCP hosts may start this
 // process inside an untrusted project, whose .env must not be able to
 // redirect the API key to another host.
-dotenv.config({ path: fileURLToPath(new URL("../.env", import.meta.url)) });
+// quiet: dotenv 17+ prints a banner on load; keep MCP client logs clean
+dotenv.config({ path: fileURLToPath(new URL("../.env", import.meta.url)), quiet: true });
 const DEFAULT_BASE_URL = "https://www.theplayroom.ai/api/v1";
 const API_KEY = process.env.PLAYROOM_API_KEY;
 const CREDENTIAL_ID = process.env.PLAYROOM_CREDENTIAL_ID;
