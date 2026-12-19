@@ -13,6 +13,10 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
+    ignore:
+      # Types track the oldest supported Node LTS (22), not the newest Node
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         applies-to: version-updates
@@ -20,8 +24,12 @@ updates:
       security-fixes:
         applies-to: security-updates
         update-types: [minor, patch]
+  # requirements.txt holds minimum versions for SDK users, so routine bumps to
+  # the newest release would only force upgrades on them. Version updates are
+  # off (limit 0); security updates still raise a floor past a vulnerable range.
   - package-ecosystem: pip
     directory: /python
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
       day: monday
