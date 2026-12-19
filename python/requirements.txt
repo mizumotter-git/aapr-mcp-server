@@ -1,4 +1,4 @@
-requests>=2.31
+requests>=2.34.2
 # keyless (keypair) and OIDC auth
 cryptography>=42
 # keypair auth only: OS keychain access
